@@ -1,0 +1,1880 @@
+class HotelMenu:
+    def _init_(self):
+        self.COST = 50
+        self.order_list = []
+        self.quantity_list = []
+        self.price_list = []
+        self.grand_total = 0
+
+    def add_to_order(self, item_name, quantity, price):
+        self.order_list.append(item_name)
+        self.quantity_list.append(quantity)
+        self.price_list.append(price)
+        self.grand_total += price
+
+    def display_final_bill(self):
+        if not self.order_list:
+            print("\n====================== FINAL BILL =========================")
+            print("No items ordered.")
+            print("Thank you for visiting our restaurant!")
+            print("=============================================================")
+        else:
+            print("\n====================== FINAL BILL ==========================")
+            print("ITEM NAME\t\t\t\tQTY\tPRICE")
+            print("==============================================================")
+            
+            for i in range(len(self.order_list)):
+                item_name = self.order_list[i]
+                quantity = self.quantity_list[i]
+                price = self.price_list[i]
+                
+                if len(item_name) > 32:
+                    item_name = item_name[:29] + "..."
+                
+                print(f"{item_name:<32}\t{quantity}\t{price}")
+            
+            print("============================================================")
+            print(f"GRAND TOTAL: {self.grand_total}")
+            print("Thank you for visiting our restaurant!")
+            print("Have a great day!")
+            print("============================================================")
+
+    def get_int_input(self, prompt):
+        while True:
+            try:
+                return int(input(prompt))
+            except ValueError:
+                print("Please enter a valid number.")
+
+    def main(self):
+        return_to_main_menu = False
+        
+        while True:
+            print("\n========== WELCOME TO OUR RESTAURANT ==========")
+            print("1) SOUTH INDIAN CUISINE : ")
+            print("2) GUJARATI CUISINE : ")
+            print("3) PUNJABI CUISINE : ")
+            print("4) ITALIAN CUISINE : ")
+            print("5) VIEW FINAL BILL:")
+            print("6) EXIT")
+            choice = self.get_int_input("ENTER YOUR CHOICE : ")
+            
+            if choice == 1:
+                # SOUTH INDIAN CUISINE
+                south_loop = True
+                while south_loop:
+                    print("\nYOU CHOSE SOUTH INDIAN CUISINE : \n")
+                    print("1)----------IDLI------------")
+                    print("2)----------DOSA------------")
+                    print("3)----------UTTAPA-----------")
+                    print("4)---------MAIN MENU----------")
+                    south_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                    
+                    if south_choice == 1:
+                        # IDLI
+                        idli_loop = True
+                        while idli_loop:
+                            print("\nYOU CHOSE IDLI\n")
+                            print("1)-------RAVA IDLI--------")
+                            print("2)-------STEAM IDLI--------")
+                            print("3)-------MINI IDLI--------")
+                            print("4)-------BACK TO SOUTH INDIAN MENU--------")
+                            idli_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                            
+                            if idli_choice == 1:
+                                # RAVA IDLI
+                                print("\nYOU CHOSE RAVA IDLI\n")
+                                print("1)RAVA IDLI WITH COCONUT CHUTNEY")
+                                print("2)RAVA IDLI WITH SAMBHAR")
+                                print("3)RAVA IDLI WITH BOTH SAMBHAR AND CHUTNEY")
+                                print("4)----------------BACK-----------------")
+                                ri_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if ri_choice == 1:
+                                    print("\nYOU CHOSE RAVA IDLI WITH COCONUT CHUTNEY")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("RAVA IDLI WITH COCONUT CHUTNEY", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif ri_choice == 2:
+                                    print("\nYOU CHOSE RAVA IDLI WITH SAMBHAR")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("RAVA IDLI WITH SAMBHAR", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif ri_choice == 3:
+                                    print("\nYOU CHOSE RAVA IDLI WITH BOTH SAMBHAR AND CHUTNEY")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("RAVA IDLI WITH BOTH SAMBHAR AND CHUTNEY", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif ri_choice == 4:
+                                    break
+                                    
+                            elif idli_choice == 2:
+                                # STEAM IDLI
+                                print("\nYOU CHOSE STEAM IDLI\n")
+                                print("1)STEAM IDLI WITH COCONUT CHUTNEY")
+                                print("2)STEAM IDLI WITH SAMBHAR")
+                                print("3)STEAM IDLI WITH BOTH SAMBHAR AND CHUTNEY")
+                                print("4)----------------BACK-----------------")
+                                si_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if si_choice == 1:
+                                    print("\nYOU CHOSE STEAM IDLI WITH COCONUT CHUTNEY")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("STEAM IDLI WITH COCONUT CHUTNEY", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif si_choice == 2:
+                                    print("\nYOU CHOSE STEAM IDLI WITH SAMBHAR")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("STEAM IDLI WITH SAMBHAR", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif si_choice == 3:
+                                    print("\nYOU CHOSE STEAM IDLI WITH BOTH SAMBHAR AND CHUTNEY")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("STEAM IDLI WITH BOTH SAMBHAR AND CHUTNEY", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif si_choice == 4:
+                                    break
+                                    
+                            elif idli_choice == 3:
+                                # MINI IDLI
+                                print("\nYOU CHOSE MINI IDLI\n")
+                                print("1)MINI IDLI WITH COCONUT CHUTNEY")
+                                print("2)MINI IDLI WITH SAMBHAR")
+                                print("3)MINI IDLI WITH BOTH SAMBHAR AND CHUTNEY")
+                                print("4)----------------BACK-----------------")
+                                mi_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if mi_choice == 1:
+                                    print("\nYOU CHOSE MINI IDLI WITH COCONUT CHUTNEY")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MINI IDLI WITH COCONUT CHUTNEY", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif mi_choice == 2:
+                                    print("\nYOU CHOSE MINI IDLI WITH SAMBHAR")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MINI IDLI WITH SAMBHAR", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif mi_choice == 3:
+                                    print("\nYOU CHOSE MINI IDLI WITH BOTH SAMBHAR AND CHUTNEY")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MINI IDLI WITH BOTH SAMBHAR AND CHUTNEY", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif mi_choice == 4:
+                                    break
+                                    
+                            elif idli_choice == 4:
+                                idli_loop = False
+                                
+                            if return_to_main_menu:
+                                return_to_main_menu = False
+                                break
+                                
+                    elif south_choice == 2:
+                        # DOSA
+                        dosa_loop = True
+                        while dosa_loop:
+                            print("\nYOU CHOSE DOSA\n")
+                            print("1)------MASALA DOSA-------")
+                            print("2)------RAVA DOSA---------")
+                            print("3)------CHULHA DOSA-------")
+                            print("4)-------BACK TO SOUTH INDIAN MENU--------")
+                            dosa_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                            
+                            if dosa_choice == 1:
+                                # MASALA DOSA
+                                print("\nYOU CHOSE MASALA DOSA\n")
+                                print("1)-----MASALA DOSA WITH COCONUT CHUTNEY-----")
+                                print("2)-----MASALA DOSA WITH SAMBHAR-----")
+                                print("3)-----MASALA DOSA WITH BOTH CHUTNEY AND SAMBHAR")
+                                print("4)-----------------BACK------------------")
+                                md_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if md_choice == 1:
+                                    print("\nYOU CHOSE MASALA DOSA WITH COCONUT CHUTNEY")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MASALA DOSA WITH COCONUT CHUTNEY", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif md_choice == 2:
+                                    print("\nYOU CHOSE MASALA DOSA WITH SAMBHAR")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MASALA DOSA WITH SAMBHAR", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif md_choice == 3:
+                                    print("\nYOU CHOSE MASALA DOSA WITH BOTH CHUTNEY AND SAMBHAR")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MASALA DOSA WITH BOTH CHUTNEY AND SAMBHAR", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif md_choice == 4:
+                                    break
+                                    
+                            elif dosa_choice == 2:
+                                # RAVA DOSA
+                                print("\nYOU CHOSE RAVA DOSA\n")
+                                print("1)-----RAVA DOSA WITH COCONUT CHUTNEY-----")
+                                print("2)-----RAVA DOSA WITH SAMBHAR-----")
+                                print("3)-----RAVA DOSA WITH BOTH CHUTNEY AND SAMBHAR")
+                                print("4)-----------------BACK------------------")
+                                rd_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if rd_choice == 1:
+                                    print("\nYOU CHOSE RAVA DOSA WITH COCONUT CHUTNEY")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("RAVA DOSA WITH COCONUT CHUTNEY", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif rd_choice == 2:
+                                    print("\nYOU CHOSE RAVA DOSA WITH SAMBHAR")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("RAVA DOSA WITH SAMBHAR", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif rd_choice == 3:
+                                    print("\nYOU CHOSE RAVA DOSA WITH BOTH CHUTNEY AND SAMBHAR")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("RAVA DOSA WITH BOTH CHUTNEY AND SAMBHAR", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif rd_choice == 4:
+                                    break
+                                    
+                            elif dosa_choice == 3:
+                                # CHULHA DOSA
+                                print("\nYOU CHOSE CHULHA DOSA\n")
+                                print("1)-----CHULHA DOSA WITH COCONUT CHUTNEY-----")
+                                print("2)-----CHULHA DOSA WITH SAMBHAR-----")
+                                print("3)-----CHULHA DOSA WITH BOTH CHUTNEY AND SAMBHAR")
+                                print("4)-----------------BACK------------------")
+                                cd_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if cd_choice == 1:
+                                    print("\nYOU CHOSE CHULHA DOSA WITH COCONUT CHUTNEY")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("CHULHA DOSA WITH COCONUT CHUTNEY", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif cd_choice == 2:
+                                    print("\nYOU CHOSE CHULHA DOSA WITH SAMBHAR")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("CHULHA DOSA WITH SAMBHAR", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif cd_choice == 3:
+                                    print("\nYOU CHOSE CHULHA DOSA WITH BOTH CHUTNEY AND SAMBHAR")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("CHULHA DOSA WITH BOTH CHUTNEY AND SAMBHAR", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif cd_choice == 4:
+                                    break
+                                    
+                            elif dosa_choice == 4:
+                                dosa_loop = False
+                                
+                            if return_to_main_menu:
+                                return_to_main_menu = False
+                                break
+                                
+                    elif south_choice == 3:
+                        # UTTAPA
+                        uttapa_loop = True
+                        while uttapa_loop:
+                            print("\nYOU CHOSE UTTAPA\n")
+                            print("1)-----RAVA UTTAPA-------")
+                            print("2)-----MASALA UTTAPA-----")
+                            print("3)-----MINI UTTAPA-------")
+                            print("4)-----BACK TO SOUTH INDIAN MENU------")
+                            uttapa_choice = self.get_int_input("ENTER THE CHOICE : ")
+                            
+                            if uttapa_choice == 1:
+                                # RAVA UTTAPA
+                                print("\nYOU CHOSE RAVA UTAPPA\n")
+                                print("1)-----RAVA UTTAPA WITH COCONUT CHUTNEY-----")
+                                print("2)-----RAVA UTTAPA WITH SAMBHAR-----")
+                                print("3)-----RAVA UTTAPA WITH BOTH CHUTNEY AND SAMBHAR")
+                                print("4)-----------------BACK------------------")
+                                ru_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if ru_choice == 1:
+                                    print("\nYOU CHOSE RAVA UTTAPA WITH COCONUT CHUTNEY")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("RAVA UTTAPA WITH COCONUT CHUTNEY", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif ru_choice == 2:
+                                    print("\nYOU CHOSE RAVA UTTAPA WITH SAMBHAR")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("RAVA UTTAPA WITH SAMBHAR", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif ru_choice == 3:
+                                    print("\nYOU CHOSE RAVA UTTAPA WITH BOTH CHUTNEY AND SAMBHAR")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("RAVA UTTAPA WITH BOTH CHUTNEY AND SAMBHAR", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif ru_choice == 4:
+                                    break
+                                    
+                            elif uttapa_choice == 2:
+                                # MASALA UTTAPA
+                                print("\nYOU CHOSE MASALA UTTAPA\n")
+                                print("1)-----MASALA UTTAPA WITH COCONUT CHUTNEY-----")
+                                print("2)-----MASALA UTTAPA WITH SAMBHAR-----")
+                                print("3)-----MASALA UTTAPA WITH BOTH CHUTNEY AND SAMBHAR")
+                                print("4)-----------------BACK------------------")
+                                mu_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if mu_choice == 1:
+                                    print("\nYOU CHOSE MASALA UTTAPA WITH COCONUT CHUTNEY")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MASALA UTTAPA WITH COCONUT CHUTNEY", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif mu_choice == 2:
+                                    print("\nYOU CHOSE MASALA UTTAPA WITH SAMBHAR")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MASALA UTTAPA WITH SAMBHAR", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif mu_choice == 3:
+                                    print("\nYOU CHOSE MASALA UTTAPA WITH BOTH CHUTNEY AND SAMBHAR")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MASALA UTTAPA WITH BOTH CHUTNEY AND SAMBHAR", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif mu_choice == 4:
+                                    break
+                                    
+                            elif uttapa_choice == 3:
+                                # MINI UTTAPA
+                                print("\nYOU CHOSE MINI UTTAPA\n")
+                                print("1)-----MINI UTTAPA WITH COCONUT CHUTNEY-----")
+                                print("2)-----MINI UTTAPA WITH SAMBHAR-----")
+                                print("3)-----MINI UTTAPA WITH BOTH CHUTNEY AND SAMBHAR")
+                                print("4)-----------------BACK------------------")
+                                miu_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if miu_choice == 1:
+                                    print("\nYOU CHOSE MINI UTTAPA WITH COCONUT CHUTNEY")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MINI UTTAPA WITH COCONUT CHUTNEY", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif miu_choice == 2:
+                                    print("\nYOU CHOSE MINI UTTAPA WITH SAMBHAR")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MINI UTTAPA WITH SAMBHAR", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif miu_choice == 3:
+                                    print("\nYOU CHOSE MINI UTTAPA WITH BOTH CHUTNEY AND SAMBHAR")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MINI UTTAPA WITH BOTH CHUTNEY AND SAMBHAR", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif miu_choice == 4:
+                                    break
+                                    
+                            elif uttapa_choice == 4:
+                                uttapa_loop = False
+                                
+                            if return_to_main_menu:
+                                return_to_main_menu = False
+                                break
+                                
+                    elif south_choice == 4:
+                        south_loop = False
+                        
+                    if return_to_main_menu:
+                        return_to_main_menu = False
+                        break
+                        
+            elif choice == 2:
+                # GUJARATI CUISINE
+                guj_loop = True
+                while guj_loop:
+                    print("\nYOU CHOSE GUJARATI CUISINE : \n")
+                    print("1)----------THEPLA-----------")
+                    print("2)----------UNDHIYU----------")
+                    print("3)----------KHICHDI----------")
+                    print("4)------------MAIN MENU-------------")
+                    guj_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                    
+                    if guj_choice == 1:
+                        # THEPLA
+                        thepla_loop = True
+                        while thepla_loop:
+                            print("\nYOU CHOSE THEPLA\n")
+                            print("1)----MASALA THEPLA")
+                            print("2)----METHI THEPLA")
+                            print("3)----CHEESE THEPLA")
+                            print("4)----BACK TO GUJARATI MENU")
+                            thep_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                            
+                            if thep_choice == 1:
+                                # MASALA THEPLA
+                                print("\nYOU CHOSE MASALA THEPLA \n")
+                                print("1)----CHEESE MASALA THEPLA----")
+                                print("2)----BUTTER MASALA THEPLA----")
+                                print("3)-----CHEESE BUTTER MASALA THEPLA----")
+                                print("4)-----BACK-----")
+                                mt_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if mt_choice == 1:
+                                    print("\nYOU CHOSE CHEESE MASALA THEPLA")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("CHEESE MASALA THEPLA", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif mt_choice == 2:
+                                    print("\nYOU CHOSE BUTTER MASALA THEPLA")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("BUTTER MASALA THEPLA", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif mt_choice == 3:
+                                    print("\nYOU CHOSE CHEESE BUTTER MASALA THEPLA")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("CHEESE BUTTER MASALA THEPLA", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif mt_choice == 4:
+                                    break
+                                    
+                            elif thep_choice == 2:
+                                # METHI THEPLA
+                                print("\nYOU CHOSE METHI THEPLA \n")
+                                print("1)----CHEESE METHI THEPLA----")
+                                print("2)----BUTTER METHI THEPLA----")
+                                print("3)----CHEESE BUTTER METHI THEPLA----")
+                                print("4)-----BACK----")
+                                met_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if met_choice == 1:
+                                    print("\nYOU CHOSE CHEESE METHI THEPLA")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("CHEESE METHI THEPLA", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif met_choice == 2:
+                                    print("\nYOU CHOSE BUTTER METHI THEPLA")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("BUTTER METHI THEPLA", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif met_choice == 3:
+                                    print("\nYOU CHOSE CHEESE BUTTER METHI THEPLA")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("CHEESE BUTTER METHI THEPLA", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif met_choice == 4:
+                                    break
+                                    
+                            elif thep_choice == 3:
+                                # CHEESE THEPLA
+                                print("\nYOU CHOSE CHEESE THEPLA \n")
+                                print("1)CHEESE THEPLA WITH CHAAS")
+                                print("2)DOUBLE CHEESE THEPLA")
+                                print("3)DOUBLE CHEESE THEPLA WITH CHAAS")
+                                print("4)--------BACK---------")
+                                ch_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if ch_choice == 1:
+                                    print("\nYOU CHOSE CHEESE THEPLA WITH CHAAS")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("CHEESE THEPLA WITH CHAAS", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif ch_choice == 2:
+                                    print("\nYOU CHOSE DOUBLE CHEESE THEPLA")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("DOUBLE CHEESE THEPLA", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif ch_choice == 3:
+                                    print("\nYOU CHOSE DOUBLE CHEESE THEPLA WITH CHAAS")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("DOUBLE CHEESE THEPLA WITH CHAAS", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif ch_choice == 4:
+                                    break
+                                    
+                            elif thep_choice == 4:
+                                thepla_loop = False
+                                
+                            if return_to_main_menu:
+                                return_to_main_menu = False
+                                break
+                                
+                    elif guj_choice == 2:
+                        # UNDHIYU
+                        undhiyu_loop = True
+                        while undhiyu_loop:
+                            print("\nYOU CHOSE UNDHIYU\n")
+                            print("1)------UNDHIYU WITH CHAAS------")
+                            print("2)------UNDHIYU WITH CHAAS AND PURI------")
+                            print("3)------UNDHIYU WITH CHAAS,PURI AND PAPAD------")
+                            print("4)------BACK TO GUJARATI MENU------")
+                            undhiyu_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                            
+                            if undhiyu_choice == 1:
+                                # UNDHIYU WITH CHAAS
+                                print("\nYOU CHOSE UNDHIYU WITH CHAAS\n")
+                                print("1)-------UNDHIYU WITH MASALA CHAAS--------")
+                                print("2)----UNDHIYU WITH EXTRA MASALA CHAAS-----")
+                                print("3)----SPICY UNDHIYU WITH MASALA CHAAS-----")
+                                print("4)----BACK-----")
+                                uc1 = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if uc1 == 1:
+                                    print("\nYOU CHOSE UNDHIYU WITH MASALA CHAAS\n")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("UNDHIYU WITH MASALA CHAAS", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif uc1 == 2:
+                                    print("\nYOU CHOSE UNDHIYU WITH EXTRA MASALA CHAAS\n")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("UNDHIYU WITH EXTRA MASALA CHAAS", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif uc1 == 3:
+                                    print("\nYOU CHOSE SPICY UNDHIYU WITH MASALA CHAAS\n")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("SPICY UNDHIYU WITH MASALA CHAAS", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif uc1 == 4:
+                                    break
+                                    
+                            elif undhiyu_choice == 2:
+                                # UNDHIYU WITH CHAAS AND PURI
+                                print("\nYOU CHOSE UNDHIYU WITH CHAAS AND PURI\n")
+                                print("1)------UNDHIYU WITH FRIED PURI------")
+                                print("2)UNDHIYU WITH MASALA CHAAS AND FRIED PURI")
+                                print("3)UNDHIYU WITH DOUBLE MASALA CHAAS AND PURE FRIED PURI")
+                                print("4)----------------BACK-------------------")
+                                uc2 = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if uc2 == 1:
+                                    print("\nYOU CHOSE UNDHIYU WITH FRIED PURI")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("UNDHIYU WITH FRIED PURI", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif uc2 == 2:
+                                    print("\nYOU CHOSE UNDHIYU WITH MASALA CHAAS AND FRIED PURI\n")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("UNDHIYU WITH MASALA CHAAS AND FRIED PURI", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif uc2 == 3:
+                                    print("\nYOU CHOSE UNDHIYU WITH DOUBLE MASALA CHAAS AND PURE FRIED PURI\n")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("UNDHIYU WITH DOUBLE MASALA CHAAS AND PURE FRIED PURI", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif uc2 == 4:
+                                    break
+                                    
+                            elif undhiyu_choice == 3:
+                                # UNDHIYU WITH CHAAS, PURI AND PAPAD
+                                print("\nYOU CHOSE UNDHIYU WITH CHAAS,PURI AND PAPAD\n")
+                                print("1)---------SPICY UNDHIYU WITH CHAAS,PURI AND PAPAD")
+                                print("2)---------SPICY UNDHIYU WITH MASALA CHAAS,PURI AND PAPAD")
+                                print("3)---------SPICY UNDHIYU WITH MASALA CHAAS,FRIED PURI AND FRIED PAPAD")
+                                print("4)------------------BACK---------------------")
+                                uc3 = self.get_int_input("ENTER THE CHOICE : ")
+                                
+                                if uc3 == 1:
+                                    print("\nYOU CHOSE SPICY UNDHIYU WITH CHAAS,PURI AND PAPAD\n")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("SPICY UNDHIYU WITH CHAAS,PURI AND PAPAD", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif uc3 == 2:
+                                    print("\nYOU CHOSE SPICY UNDHIYU WITH MASALA CHAAS,PURI AND PAPAD\n")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("SPICY UNDHIYU WITH MASALA CHAAS,PURI AND PAPAD", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif uc3 == 3:
+                                    print("\nYOU CHOSE SPICY UNDHIYU WITH MASALA CHAAS,FRIED PURI AND FRIED PAPAD\n")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("SPICY UNDHIYU WITH MASALA CHAAS,FRIED PURI AND FRIED PAPAD", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif uc3 == 4:
+                                    break
+                                    
+                            elif undhiyu_choice == 4:
+                                undhiyu_loop = False
+                                
+                            if return_to_main_menu:
+                                return_to_main_menu = False
+                                break
+                                
+                    elif guj_choice == 3:
+                        # KHICHDI
+                        khichdi_loop = True
+                        while khichdi_loop:
+                            print("\nYOU CHOSE KHICHDI\n")
+                            print("1)-----TADKA KHICHDI-----")
+                            print("2)-----JAIN KHICHDI------")
+                            print("3)--SWAMINARAYAN KHICHDI--")
+                            print("4)----------BACK TO GUJARATI MENU-----------")
+                            khi_choice = self.get_int_input("ENTER YOUR CHOICE :")
+                            
+                            if khi_choice == 1:
+                                # TADKA KHICHDI
+                                print("\nYOU CHOSE TADKA KHICHDI\n")
+                                print("1)----TADKA KHICHDI WITH CHAAS----")
+                                print("2)----TADKA KHICHDI WITH CHAAS AND PAPAD----")
+                                print("3)----TADKA KHICHDI WITH MASALA CHAAS AND MASALA PAPAD")
+                                print("4)-------------BACK--------------")
+                                kc1 = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if kc1 == 1:
+                                    print("\nYOU CHOSE TADKA KHICHDI")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("TADKA KHICHDI", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif kc1 == 2:
+                                    print("\nYOU CHOSE TADKA KHICHDI WITH CHAAS")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("TADKA KHICHDI WITH CHAAS", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif kc1 == 3:
+                                    print("\nYOU CHOSE TADKA KHICHDI WITH MASALA CHAAS AND MASALA PAPAD")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("TADKA KHICHDI WITH MASALA CHAAS AND MASALA PAPAD", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif kc1 == 4:
+                                    break
+                                    
+                            elif khi_choice == 2:
+                                # JAIN KHICHDI
+                                print("\nYOU CHOSE JAIN KHICHDI\n")
+                                print("1)-----JAIN KHICHDI WITH PAPAD-----")
+                                print("2)-----JAIN KHICHDI WITH CHAAS-----")
+                                print("3)-----JAIN KHICHDI WITH CHAAS AND PAPAD-----")
+                                print("4)-------------BACK----------------")
+                                kc2 = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if kc2 == 1:
+                                    print("\nYOU CHOSE JAIN KHICHDI WITH PAPAD")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("JAIN KHICHDI WITH PAPAD", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif kc2 == 2:
+                                    print("\nYOU CHOSE JAIN KHICHDI WITH CHAAS")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("JAIN KHICHDI WITH CHAAS", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif kc2 == 3:
+                                    print("\nYOU CHOSE JAIN KHICHDI WITH CHAAS AND PAPAD")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("JAIN KHICHDI WITH CHAAS AND PAPAD", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif kc2 == 4:
+                                    break
+                                    
+                            elif khi_choice == 3:
+                                # SWAMINARAYAN KHICHDI
+                                print("\nYOU CHOSE SWAMINARAYAN KHICHDI\n")
+                                print("1)----SWAMINARAYAN KHICHDI WITH CHAAS----")
+                                print("2)----SWAMINARAYAN KHICHDI WITH PAPAD----")
+                                print("3)----SWAMINARAYAN KHICHDI WITH CHAAS AND PAPAD")
+                                print("4)-------------------BACK----------------------")
+                                kc3 = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if kc3 == 1:
+                                    print("\nYOU CHOSE SWAMINARAYAN KHICHDI WITH CHAAS")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("SWAMINARAYAN KHICHDI WITH CHAAS", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif kc3 == 2:
+                                    print("\nYOU CHOSE SWAMINARAYAN KHICHDI WITH PAPAD")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("SWAMINARAYAN KHICHDI WITH PAPAD", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif kc3 == 3:
+                                    print("\nYOU CHOSE SWAMINARYAN KHICHDI WITH CHAAS AND PAPAD")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("SWAMINARYAN KHICHDI WITH CHAAS AND PAPAD", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif kc3 == 4:
+                                    break
+                                    
+                            elif khi_choice == 4:
+                                khichdi_loop = False
+                                
+                            if return_to_main_menu:
+                                return_to_main_menu = False
+                                break
+                                
+                    elif guj_choice == 4:
+                        guj_loop = False
+                        
+                    if return_to_main_menu:
+                        return_to_main_menu = False
+                        break
+                        
+            elif choice == 3:
+                # PUNJABI CUISINE
+                punjabi_loop = True
+                while punjabi_loop:
+                    print("\nYOU CHOSE PUNJABI CUISINE : ")
+                    print("1)-----SABJI-----")
+                    print("2)-----ROTI------")
+                    print("3)-----LASSI-----")
+                    print("4)------MAIN MENU-----")
+                    pun_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                    
+                    if pun_choice == 1:
+                        # SABJI
+                        sabji_loop = True
+                        while sabji_loop:
+                            print("\nYOU CHOSE SABJI")
+                            print("1)-----PANEER BUTTER MASALA-----")
+                            print("2)-----CHEESE BUTTER MASALA-----")
+                            print("3)-----PANEER TIKKA MASALA------")
+                            print("4)-----------BACK TO PUNJABI MENU------------")
+                            sabji_choice = self.get_int_input("ENTER THE CHOICE : ")
+                            
+                            if sabji_choice == 1:
+                                # PANEER BUTTER MASALA
+                                print("\nYOU CHOSE PANEER BUTTER MASALA\n")
+                                print("1)-----PANEER BUTTER MASALA WITH RICE-----")
+                                print("2)-----PANEER BUTTER MASALA WITH NAAN-----")
+                                print("3)-----PANEER BUTTER MASALA WITH ROTI-----")
+                                print("4)-----BACK-----")
+                                pbm_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if pbm_choice == 1:
+                                    print("\nYOU CHOSE PANEER BUTTER MASALA WITH RICE")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("PANEER BUTTER MASALA WITH RICE", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif pbm_choice == 2:
+                                    print("\nYOU CHOSE PANEER BUTTER MASALA WITH NAAN")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("PANEER BUTTER MASALA WITH NAAN", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif pbm_choice == 3:
+                                    print("\nYOU CHOSE PANEER BUTTER MASALA WITH ROTI")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("PANEER BUTTER MASALA WITH ROTI", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif pbm_choice == 4:
+                                    break
+                                    
+                            elif sabji_choice == 2:
+                                # CHEESE BUTTER MASALA
+                                print("\nYOU CHOSE CHEESE BUTTER MASALA\n")
+                                print("1)-----CHEESE BUTTER MASALA WITH RICE-----")
+                                print("2)-----CHEESE BUTTER MASALA WITH NAAN-----")
+                                print("3)-----CHEESE BUTTER MASALA WITH ROTI-----")
+                                print("4)-----BACK-----")
+                                cbm_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if cbm_choice == 1:
+                                    print("\nYOU CHOSE CHEESE BUTTER MASALA WITH RICE")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("CHEESE BUTTER MASALA WITH RICE", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif cbm_choice == 2:
+                                    print("\nYOU CHOSE CHEESE BUTTER MASALA WITH NAAN")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("CHEESE BUTTER MASALA WITH NAAN", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif cbm_choice == 3:
+                                    print("\nYOU CHOSE CHEESE BUTTER MASALA WITH ROTI")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("CHEESE BUTTER MASALA WITH ROTI", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif cbm_choice == 4:
+                                    break
+                                    
+                            elif sabji_choice == 3:
+                                # PANEER TIKKA MASALA
+                                print("\nYOU CHOSE PANEER TIKKA MASALA\n")
+                                print("1)-----PANEER TIKKA MASALA WITH RICE-----")
+                                print("2)-----PANEER TIKKA MASALA WITH NAAN-----")
+                                print("3)-----PANEER TIKKA MASALA WITH ROTI-----")
+                                print("4)-----BACK-----")
+                                ptm_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if ptm_choice == 1:
+                                    print("\nYOU CHOSE PANEER TIKKA MASALA WITH RICE")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("PANEER TIKKA MASALA WITH RICE", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif ptm_choice == 2:
+                                    print("\nYOU CHOSE PANEER TIKKA MASALA WITH NAAN")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("PANEER TIKKA MASALA WITH NAAN", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif ptm_choice == 3:
+                                    print("\nYOU CHOSE PANEER TIKKA MASALA WITH ROTI")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("PANEER TIKKA MASALA WITH ROTI", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif ptm_choice == 4:
+                                    break
+                                    
+                            elif sabji_choice == 4:
+                                sabji_loop = False
+                                
+                            if return_to_main_menu:
+                                return_to_main_menu = False
+                                break
+                                
+                    elif pun_choice == 2:
+                        # ROTI
+                        roti_loop = True
+                        while roti_loop:
+                            print("\nYOU CHOSE ROTI")
+                            print("1)-----TAWA ROTI-----")
+                            print("2)-----BUTTER ROTI-----")
+                            print("3)-----GHEE ROTI------")
+                            print("4)-----------BACK TO PUNJABI MENU------------")
+                            roti_choice = self.get_int_input("ENTER THE CHOICE : ")
+                            
+                            if roti_choice == 1:
+                                # TAWA ROTI
+                                print("\nYOU CHOSE TAWA ROTI\n")
+                                print("1)-----TAWA ROTI WITH DAL-----")
+                                print("2)-----TAWA ROTI WITH SABJI-----")
+                                print("3)-----TAWA ROTI WITH DAL AND SABJI-----")
+                                print("4)-----BACK-----")
+                                tr_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if tr_choice == 1:
+                                    print("\nYOU CHOSE TAWA ROTI WITH DAL")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("TAWA ROTI WITH DAL", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif tr_choice == 2:
+                                    print("\nYOU CHOSE TAWA ROTI WITH SABJI")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("TAWA ROTI WITH SABJI", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif tr_choice == 3:
+                                    print("\nYOU CHOSE TAWA ROTI WITH DAL AND SABJI")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("TAWA ROTI WITH DAL AND SABJI", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif tr_choice == 4:
+                                    break
+                                    
+                            elif roti_choice == 2:
+                                # BUTTER ROTI
+                                print("\nYOU CHOSE BUTTER ROTI\n")
+                                print("1)-----BUTTER ROTI WITH DAL-----")
+                                print("2)-----BUTTER ROTI WITH SABJI-----")
+                                print("3)-----BUTTER ROTI WITH DAL AND SABJI-----")
+                                print("4)-----BACK-----")
+                                br_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if br_choice == 1:
+                                    print("\nYOU CHOSE BUTTER ROTI WITH DAL")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("BUTTER ROTI WITH DAL", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif br_choice == 2:
+                                    print("\nYOU CHOSE BUTTER ROTI WITH SABJI")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("BUTTER ROTI WITH SABJI", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif br_choice == 3:
+                                    print("\nYOU CHOSE BUTTER ROTI WITH DAL AND SABJI")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("BUTTER ROTI WITH DAL AND SABJI", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif br_choice == 4:
+                                    break
+                                    
+                            elif roti_choice == 3:
+                                # GHEE ROTI
+                                print("\nYOU CHOSE GHEE ROTI\n")
+                                print("1)-----GHEE ROTI WITH DAL-----")
+                                print("2)-----GHEE ROTI WITH SABJI-----")
+                                print("3)-----GHEE ROTI WITH DAL AND SABJI-----")
+                                print("4)-----BACK-----")
+                                gr_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if gr_choice == 1:
+                                    print("\nYOU CHOSE GHEE ROTI WITH DAL")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("GHEE ROTI WITH DAL", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif gr_choice == 2:
+                                    print("\nYOU CHOSE GHEE ROTI WITH SABJI")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("GHEE ROTI WITH SABJI", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif gr_choice == 3:
+                                    print("\nYOU CHOSE GHEE ROTI WITH DAL AND SABJI")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("GHEE ROTI WITH DAL AND SABJI", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif gr_choice == 4:
+                                    break
+                                    
+                            elif roti_choice == 4:
+                                roti_loop = False
+                                
+                            if return_to_main_menu:
+                                return_to_main_menu = False
+                                break
+                                
+                    elif pun_choice == 3:
+                        # LASSI
+                        lassi_loop = True
+                        while lassi_loop:
+                            print("\nYOU CHOSE LASSI")
+                            print("1)-----CHOCOLATE LASSI-----")
+                            print("2)-----PISTA LASSI-----")
+                            print("3)-----KAJUMALAI LASSI------")
+                            print("4)-----------BACK TO PUNJABI MENU------------")
+                            lassi_choice = self.get_int_input("ENTER THE CHOICE : ")
+                            
+                            if lassi_choice == 1:
+                                # CHOCOLATE LASSI
+                                print("\nYOU CHOSE CHOCOLATE LASSI\n")
+                                print("1)-----CHOCOLATE LASSI (SMALL)-----")
+                                print("2)-----CHOCOLATE LASSI (MEDIUM)-----")
+                                print("3)-----CHOCOLATE LASSI (LARGE)-----")
+                                print("4)-----BACK-----")
+                                cl_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if cl_choice == 1:
+                                    print("\nYOU CHOSE CHOCOLATE LASSI (SMALL)")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("CHOCOLATE LASSI (SMALL)", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif cl_choice == 2:
+                                    print("\nYOU CHOSE CHOCOLATE LASSI (MEDIUM)")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("CHOCOLATE LASSI (MEDIUM)", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif cl_choice == 3:
+                                    print("\nYOU CHOSE CHOCOLATE LASSI (LARGE)")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("CHOCOLATE LASSI (LARGE)", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif cl_choice == 4:
+                                    break
+                                    
+                            elif lassi_choice == 2:
+                                # PISTA LASSI
+                                print("\nYOU CHOSE PISTA LASSI\n")
+                                print("1)-----PISTA LASSI (SMALL)-----")
+                                print("2)-----PISTA LASSI (MEDIUM)-----")
+                                print("3)-----PISTA LASSI (LARGE)-----")
+                                print("4)-----BACK-----")
+                                pl_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if pl_choice == 1:
+                                    print("\nYOU CHOSE PISTA LASSI (SMALL)")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("PISTA LASSI (SMALL)", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif pl_choice == 2:
+                                    print("\nYOU CHOSE PISTA LASSI (MEDIUM)")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("PISTA LASSI (MEDIUM)", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif pl_choice == 3:
+                                    print("\nYOU CHOSE PISTA LASSI (LARGE)")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("PISTA LASSI (LARGE)", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif pl_choice == 4:
+                                    break
+                                    
+                            elif lassi_choice == 3:
+                                # KAJUMALAI LASSI
+                                print("\nYOU CHOSE KAJUMALAI LASSI\n")
+                                print("1)-----KAJUMALAI LASSI (SMALL)-----")
+                                print("2)-----KAJUMALAI LASSI (MEDIUM)-----")
+                                print("3)-----KAJUMALAI LASSI (LARGE)-----")
+                                print("4)-----BACK-----")
+                                kl_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if kl_choice == 1:
+                                    print("\nYOU CHOSE KAJUMALAI LASSI (SMALL)")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("KAJUMALAI LASSI (SMALL)", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif kl_choice == 2:
+                                    print("\nYOU CHOSE KAJUMALAI LASSI (MEDIUM)")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("KAJUMALAI LASSI (MEDIUM)", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif kl_choice == 3:
+                                    print("\nYOU CHOSE KAJUMALAI LASSI (LARGE)")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("KAJUMALAI LASSI (LARGE)", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif kl_choice == 4:
+                                    break
+                                    
+                            elif lassi_choice == 4:
+                                lassi_loop = False
+                                
+                            if return_to_main_menu:
+                                return_to_main_menu = False
+                                break
+                                
+                    elif pun_choice == 4:
+                        punjabi_loop = False
+                        
+                    if return_to_main_menu:
+                        return_to_main_menu = False
+                        break
+                        
+            elif choice == 4:
+                # ITALIAN CUISINE
+                italian_loop = True
+                while italian_loop:
+                    print("\nYOU CHOSE ITALIAN CUISINE : ")
+                    print("1)------PIZZA------")
+                    print("2)------PASTA------")
+                    print("3)-----LASAGNA-----")
+                    print("4)------MAIN MENU-------")
+                    italian_choice = self.get_int_input("ENTER THE CHOICE : ")
+                    
+                    if italian_choice == 1:
+                        # PIZZA
+                        pizza_loop = True
+                        while pizza_loop:
+                            print("\nYOU CHOSE PIZZA")
+                            print("1)----MARGHERITA PIZZA(SMALL)------")
+                            print("2)----MARGHERITA PIZZA(REGULAR)----")
+                            print("3)----MARGHERITA PIZZA(LARGE)------")
+                            print("4)-----------BACK TO ITALIAN MENU--------------")
+                            pizza_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                            
+                            if pizza_choice == 1:
+                                # MARGHERITA PIZZA (SMALL)
+                                print("\nYOU CHOSE MARGHERITA PIZZA(SMALL)\n")
+                                print("1)----MARGHERITA PIZZA(SMALL) WITH CHEESE BURST----")
+                                print("2)----MARGHERITA PIZZA(SMALL) WITH EXTRA CHEESE----")
+                                print("3)----MARGHERITA PIZZA(SMALL) WITH THIN CRUST----")
+                                print("4)----BACK----")
+                                mps = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if mps == 1:
+                                    print("\nYOU CHOSE MARGHERITA PIZZA(SMALL) WITH CHEESE BURST")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MARGHERITA PIZZA(SMALL) WITH CHEESE BURST", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif mps == 2:
+                                    print("\nYOU CHOSE MARGHERITA PIZZA(SMALL) WITH EXTRA CHEESE")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MARGHERITA PIZZA(SMALL) WITH EXTRA CHEESE", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif mps == 3:
+                                    print("\nYOU CHOSE MARGHERITA PIZZA(SMALL) WITH THIN CRUST")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MARGHERITA PIZZA(SMALL) WITH THIN CRUST", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif mps == 4:
+                                    break
+                                    
+                            elif pizza_choice == 2:
+                                # MARGHERITA PIZZA (REGULAR)
+                                print("\nYOU CHOSE MARGHERITA PIZZA(REGULAR)\n")
+                                print("1)----MARGHERITA PIZZA(REGULAR) WITH CHEESE BURST----")
+                                print("2)----MARGHERITA PIZZA(REGULAR) WITH EXTRA CHEESE----")
+                                print("3)----MARGHERITA PIZZA(REGULAR) WITH THIN CRUST----")
+                                print("4)----BACK----")
+                                mpr = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if mpr == 1:
+                                    print("\nYOU CHOSE MARGHERITA PIZZA(REGULAR) WITH CHEESE BURST")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MARGHERITA PIZZA(REGULAR) WITH CHEESE BURST", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif mpr == 2:
+                                    print("\nYOU CHOSE MARGHERITA PIZZA(REGULAR) WITH EXTRA CHEESE")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MARGHERITA PIZZA(REGULAR) WITH EXTRA CHEESE", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif mpr == 3:
+                                    print("\nYOU CHOSE MARGHERITA PIZZA(REGULAR) WITH THIN CRUST")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MARGHERITA PIZZA(REGULAR) WITH THIN CRUST", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif mpr == 4:
+                                    break
+                                    
+                            elif pizza_choice == 3:
+                                # MARGHERITA PIZZA (LARGE)
+                                print("\nYOU CHOSE MARGHERITA PIZZA(LARGE)\n")
+                                print("1)----MARGHERITA PIZZA(LARGE) WITH CHEESE BURST----")
+                                print("2)----MARGHERITA PIZZA(LARGE) WITH EXTRA CHEESE----")
+                                print("3)----MARGHERITA PIZZA(LARGE) WITH THIN CRUST----")
+                                print("4)----BACK----")
+                                mpl = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if mpl == 1:
+                                    print("\nYOU CHOSE MARGHERITA PIZZA(LARGE) WITH CHEESE BURST")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MARGHERITA PIZZA(LARGE) WITH CHEESE BURST", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif mpl == 2:
+                                    print("\nYOU CHOSE MARGHERITA PIZZA(LARGE) WITH EXTRA CHEESE")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MARGHERITA PIZZA(LARGE) WITH EXTRA CHEESE", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif mpl == 3:
+                                    print("\nYOU CHOSE MARGHERITA PIZZA(LARGE) WITH THIN CRUST")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("MARGHERITA PIZZA(LARGE) WITH THIN CRUST", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif mpl == 4:
+                                    break
+                                    
+                            elif pizza_choice == 4:
+                                pizza_loop = False
+                                
+                            if return_to_main_menu:
+                                return_to_main_menu = False
+                                break
+                                
+                    elif italian_choice == 2:
+                        # PASTA
+                        pasta_loop = True
+                        while pasta_loop:
+                            print("\nYOU CHOSE PASTA")
+                            print("1)------ALFREDO PASTA------")
+                            print("2)------SPAGHETTI PASTA----")
+                            print("3)------RAVIOLI PASTA------")
+                            print("4)-----------BACK TO ITALIAN MENU--------------")
+                            pasta_choice = self.get_int_input("ENTER YOUR CHOICE : ")
+                            
+                            if pasta_choice == 1:
+                                # ALFREDO PASTA
+                                print("\nYOU CHOSE ALFREDO PASTA\n")
+                                print("1)------ALFREDO PASTA WITH CHICKEN------")
+                                print("2)------ALFREDO PASTA WITH MUSHROOM------")
+                                print("3)------ALFREDO PASTA WITH VEGETABLES------")
+                                print("4)------BACK------")
+                                apc = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if apc == 1:
+                                    print("\nYOU CHOSE ALFREDO PASTA WITH CHICKEN")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("ALFREDO PASTA WITH CHICKEN", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif apc == 2:
+                                    print("\nYOU CHOSE ALFREDO PASTA WITH MUSHROOM")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("ALFREDO PASTA WITH MUSHROOM", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif apc == 3:
+                                    print("\nYOU CHOSE ALFREDO PASTA WITH VEGETABLES")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("ALFREDO PASTA WITH VEGETABLES", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif apc == 4:
+                                    break
+                                    
+                            elif pasta_choice == 2:
+                                # SPAGHETTI PASTA
+                                print("\nYOU CHOSE SPAGHETTI PASTA\n")
+                                print("1)------SPAGHETTI PASTA WITH CHICKEN------")
+                                print("2)------SPAGHETTI PASTA WITH MUSHROOM------")
+                                print("3)------SPAGHETTI PASTA WITH VEGETABLES------")
+                                print("4)------BACK------")
+                                spc = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if spc == 1:
+                                    print("\nYOU CHOSE SPAGHETTI PASTA WITH CHICKEN")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("SPAGHETTI PASTA WITH CHICKEN", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif spc == 2:
+                                    print("\nYOU CHOSE SPAGHETTI PASTA WITH MUSHROOM")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("SPAGHETTI PASTA WITH MUSHROOM", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif spc == 3:
+                                    print("\nYOU CHOSE SPAGHETTI PASTA WITH VEGETABLES")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("SPAGHETTI PASTA WITH VEGETABLES", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif spc == 4:
+                                    break
+                                    
+                            elif pasta_choice == 3:
+                                # RAVIOLI PASTA
+                                print("\nYOU CHOSE RAVIOLI PASTA\n")
+                                print("1)------RAVIOLI PASTA WITH CHICKEN------")
+                                print("2)------RAVIOLI PASTA WITH MUSHROOM------")
+                                print("3)------RAVIOLI PASTA WITH VEGETABLES------")
+                                print("4)------BACK------")
+                                rpc = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if rpc == 1:
+                                    print("\nYOU CHOSE RAVIOLI PASTA WITH CHICKEN")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("RAVIOLI PASTA WITH CHICKEN", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif rpc == 2:
+                                    print("\nYOU CHOSE RAVIOLI PASTA WITH MUSHROOM")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("RAVIOLI PASTA WITH MUSHROOM", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif rpc == 3:
+                                    print("\nYOU CHOSE RAVIOLI PASTA WITH VEGETABLES")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("RAVIOLI PASTA WITH VEGETABLES", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif rpc == 4:
+                                    break
+                                    
+                            elif pasta_choice == 4:
+                                pasta_loop = False
+                                
+                            if return_to_main_menu:
+                                return_to_main_menu = False
+                                break
+                                
+                    elif italian_choice == 3:
+                        # LASAGNA
+                        lasagna_loop = True
+                        while lasagna_loop:
+                            print("\nYOU CHOSE LASAGNA")
+                            print("1)----LENTIL LASAGNA----")
+                            print("2)----CHEESY LASAGNA----")
+                            print("3)----CLASSIC LASAGNA----")
+                            print("4)---------BACK TO ITALIAN MENU----------")
+                            lasagna_choice = self.get_int_input("ENTER THE CHOICE : ")
+                            
+                            if lasagna_choice == 1:
+                                # LENTIL LASAGNA
+                                print("\nYOU CHOSE LENTIL LASAGNA\n")
+                                print("1)----LENTIL LASAGNA WITH GARLIC BREAD----")
+                                print("2)----LENTIL LASAGNA WITH SALAD----")
+                                print("3)----LENTIL LASAGNA WITH SOUP----")
+                                print("4)----BACK----")
+                                llc = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if llc == 1:
+                                    print("\nYOU CHOSE LENTIL LASAGNA WITH GARLIC BREAD")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("LENTIL LASAGNA WITH GARLIC BREAD", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif llc == 2:
+                                    print("\nYOU CHOSE LENTIL LASAGNA WITH SALAD")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("LENTIL LASAGNA WITH SALAD", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif llc == 3:
+                                    print("\nYOU CHOSE LENTIL LASAGNA WITH SOUP")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("LENTIL LASAGNA WITH SOUP", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif llc == 4:
+                                    break
+                                    
+                            elif lasagna_choice == 2:
+                                # CHEESY LASAGNA
+                                print("\nYOU CHOSE CHEESY LASAGNA\n")
+                                print("1)----CHEESY LASAGNA WITH GARLIC BREAD----")
+                                print("2)----CHEESY LASAGNA WITH SALAD----")
+                                print("3)----CHEESY LASAGNA WITH SOUP----")
+                                print("4)----BACK----")
+                                clc = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if clc == 1:
+                                    print("\nYOU CHOSE CHEESY LASAGNA WITH GARLIC BREAD")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("CHEESY LASAGNA WITH GARLIC BREAD", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif clc == 2:
+                                    print("\nYOU CHOSE CHEESY LASAGNA WITH SALAD")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("CHEESY LASAGNA WITH SALAD", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif clc == 3:
+                                    print("\nYOU CHOSE CHEESY LASAGNA WITH SOUP")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("CHEESY LASAGNA WITH SOUP", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif clc == 4:
+                                    break
+                                    
+                            elif lasagna_choice == 3:
+                                # CLASSIC LASAGNA
+                                print("\nYOU CHOSE CLASSIC LASAGNA\n")
+                                print("1)----CLASSIC LASAGNA WITH GARLIC BREAD----")
+                                print("2)----CLASSIC LASAGNA WITH SALAD----")
+                                print("3)----CLASSIC LASAGNA WITH SOUP----")
+                                print("4)----BACK----")
+                                cllc = self.get_int_input("ENTER YOUR CHOICE : ")
+                                
+                                if cllc == 1:
+                                    print("\nYOU CHOSE CLASSIC LASAGNA WITH GARLIC BREAD")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("CLASSIC LASAGNA WITH GARLIC BREAD", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif cllc == 2:
+                                    print("\nYOU CHOSE CLASSIC LASAGNA WITH SALAD")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("CLASSIC LASAGNA WITH SALAD", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif cllc == 3:
+                                    print("\nYOU CHOSE CLASSIC LASAGNA WITH SOUP")
+                                    quantity = self.get_int_input("\nENTER THE QUANTITY YOU WANT : ")
+                                    total_price = self.COST * quantity
+                                    self.add_to_order("CLASSIC LASAGNA WITH SOUP", quantity, total_price)
+                                    print(f"TOTAL BILL : {total_price}")
+                                    print("\nThank you for your order!")
+                                    print("\nPress Enter to return to main menu...")
+                                    input()
+                                    return_to_main_menu = True
+                                elif cllc == 4:
+                                    break
+                                    
+                            elif lasagna_choice == 4:
+                                lasagna_loop = False
+                                
+                            if return_to_main_menu:
+                                return_to_main_menu = False
+                                break
+                                
+                    elif italian_choice == 4:
+                        italian_loop = False
+                        
+                    if return_to_main_menu:
+                        return_to_main_menu = False
+                        break
+                        
+            elif choice == 5:
+                self.display_final_bill()
+                
+            elif choice == 6:
+                print("\nThank you for visiting our restaurant!")
+                print("Have a great day!")
+                break
+                
+            else:
+                print("\nINVALID CHOICE, PLS ENTER VALID CHOICE ")
+                
+            if return_to_main_menu:
+                return_to_main_menu = False
+                continue
+
+
+if __name__ == "__main__":
+    hotel = HotelMenu()
+    hotel.main()
